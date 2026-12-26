@@ -1,26 +1,148 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Editorial Legal Technology palette */
+  --cf-midnight: #1a1f2e;
+  --cf-ivory: #faf8f5;
+  --cf-burgundy: #6b2d3c;
+  --cf-brass: #b08d57;
+  --cf-slate: #4a5568;
+  --cf-sage: #7d9b8a;
+
+  --cf-bg: var(--cf-ivory);
+  --cf-surface: #ffffff;
+  --cf-text: var(--cf-midnight);
+  --cf-text-muted: #6b7280;
+  --cf-border: #e5e0d8;
+  --cf-accent: var(--cf-burgundy);
+  --cf-accent-soft: #f5eef0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --cf-bg: #12151c;
+  --cf-surface: #1a1f2e;
+  --cf-text: #f0ede8;
+  --cf-text-muted: #9ca3af;
+  --cf-border: #2d3444;
+  --cf-accent: #c96b7f;
+  --cf-accent-soft: #2a1f24;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--cf-border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cf-bg);
+  color: var(--cf-text);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* UI sans font for labels/metadata */
+.font-ui {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Document editor typography */
+.cf-editor-content {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--cf-text);
+}
+
+.cf-editor-content h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.cf-editor-content h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.cf-editor-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+
+.cf-editor-content p {
+  margin: 0.5rem 0;
+}
+
+.cf-editor-content ul,
+.cf-editor-content ol {
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.cf-editor-content blockquote {
+  border-left: 3px solid var(--cf-brass);
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: var(--cf-text-muted);
+  font-style: italic;
+}
+
+.cf-editor-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.cf-editor-content td,
+.cf-editor-content th {
+  border: 1px solid var(--cf-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.cf-editor-content th {
+  background: var(--cf-accent-soft);
+  font-weight: 600;
+}
+
+.cf-editor-content hr {
+  border: none;
+  border-top: 1px solid var(--cf-border);
+  margin: 1rem 0;
+}
+
+/* ProseMirror focus */
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--cf-text-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cf-border);
+  border-radius: 3px;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--cf-brass);
+  outline-offset: 2px;
 }
